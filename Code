@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Social Media Addiction Analysis</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    width: 400px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+input, select {
+    width: 90%;
+    padding: 10px;
+    margin: 8px;
+}
+
+button {
+    padding: 10px;
+    width: 95%;
+    background: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Social Media Addiction Analyzer</h2>
+
+    <input type="text" id="name" placeholder="Student Name" required>
+
+    <input type="number" id="hours" placeholder="Hours spent daily" required>
+
+    <select id="sleep">
+        <option value="">Sleep Affected?</option>
+        <option value="1">Yes</option>
+        <option value="0">No</option>
+    </select>
+
+    <select id="study">
+        <option value="">Study Affected?</option>
+        <option value="1">Yes</option>
+        <option value="0">No</option>
+    </select>
+
+    <select id="mood">
+        <option value="">Feel bad without social media?</option>
+        <option value="1">Yes</option>
+        <option value="0">No</option>
+    </select>
+
+    <button onclick="analyze()">Analyze</button>
+
+    <div class="result" id="output"></div>
+
+    <canvas id="chart" width="300" height="200"></canvas>
+</div>
+
+<script>
+function analyze() {
+    let name = document.getElementById("name").value;
+    let hours = Number(document.getElementById("hours").value);
+    let sleep = Number(document.getElementById("sleep").value);
+    let study = Number(document.getElementById("study").value);
+    let mood = Number(document.getElementById("mood").value);
+
+    if (!name || !hours) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let score = hours + (sleep*2) + (study*2) + (mood*2);
+
+    let level = "";
+    if (score <= 3) level = "Low Addiction 😊";
+    else if (score <= 6) level = "Moderate Addiction ⚠️";
+    else level = "High Addiction 🚨";
+
+    document.getElementById("output").innerHTML =
+        name + "'s Addiction Level: " + level + " (Score: " + score + ")";
+
+    drawChart(hours, sleep, study, mood);
+}
+
+function drawChart(hours, sleep, study, mood) {
+    const ctx = document.getElementById('chart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Hours', 'Sleep Issue', 'Study Issue', 'Mood Dependency'],
+            datasets: [{
+                label: 'Analysis',
+                data: [hours, sleep, study, mood]
+            }]
+        }
+    });
+}
+</script>
+
+</body>
+</html>
